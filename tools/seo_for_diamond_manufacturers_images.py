@@ -321,14 +321,14 @@ def treemap(out):
     im = Image.new("RGB", (w, h), WHITE)
     d = ImageDraw.Draw(im)
     d.text((60, 44), "What buyers and their customers search around wholesale diamonds", font=F("b", 42), fill=INK)
-    d.text((60, 104), "US monthly searches, tile area to scale. Report checks dwarf sourcing searches.",
+    d.text((60, 104), "US monthly searches, tile area to scale. Report checks outnumber sourcing searches.",
            font=F("r", 28), fill=MUTED)
     lx = 60
     for g, col in GROUPS.items():
         d.rounded_rectangle([lx, 158, lx + 26, 184], radius=6, fill=col)
         d.text((lx + 38, 156), g, font=F("m", 26), fill=INK)
         lx += 38 + d.textlength(g, font=F("m", 26)) + 50
-    d.text((lx + 10, 158), "(grouping is ours)", font=F("r", 24), fill=MUTED)
+    d.text((lx + 10, 158), "(grouping for this guide)", font=F("r", 24), fill=MUTED)
     X, Y, DX, DY = 60, 210, w - 120, 690
     total = sum(v for _, v, _ in TM)
     areas = [v * DX * DY / total for _, v, _ in TM]
@@ -376,6 +376,10 @@ def treemap(out):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "images"
+    if len(sys.argv) > 2 and sys.argv[2] == "treemap-v2":
+        # WR-003/FACT-001 fix: "outnumber" replaces "dwarf"; same data
+        treemap(os.path.join(out, "seo-for-diamond-manufacturers-search-treemap-v2.webp"))
+        sys.exit(0)
     featured(os.path.join(out, "seo-for-diamond-manufacturers-featured.webp"))
     scorecard(os.path.join(out, "seo-for-diamond-manufacturers-scorecard.webp"))
     serp_strip(os.path.join(out, "seo-for-diamond-manufacturers-serp-strip.webp"))
